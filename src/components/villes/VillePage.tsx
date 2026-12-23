@@ -1,4 +1,6 @@
 import { Ville, villes } from "@/lib/villes";
+import { diagnostics } from "@/lib/diagnostics";
+import Image from "next/image";
 import Link from "next/link";
 import VilleFaq from "./VilleFaq";
 import styles from "./VillePage.module.css";
@@ -94,7 +96,7 @@ export default function VillePage({ ville }: { ville: Ville }) {
               <p key={i}>{paragraphe}</p>
             ))}
             {
-              section.image && <img src={section.image.url} alt={section.image.alt} />
+              section.image && <Image src={section.image.url} alt={section.image.alt} width={1200} height={675} sizes="(max-width: 1100px) 75vw, 800px" />
             }
               </section>
         ))}
@@ -111,6 +113,15 @@ export default function VillePage({ ville }: { ville: Ville }) {
               </article>
             ))}
           </div>
+          <p className={styles.zones}>
+            En savoir plus :{" "}
+            {diagnostics.map((d, i) => (
+              <span key={d.slug}>
+                {i > 0 && " · "}
+                <Link href={`/diagnostics/${d.slug}`}>{d.nom}</Link>
+              </span>
+            ))}
+          </p>
         </section>
 
         <section aria-labelledby={`faq-${ville.codePostal}`}>

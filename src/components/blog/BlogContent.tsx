@@ -77,6 +77,8 @@ export default function BlogContent({ article }: { article: Article }) {
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
+            // Le titre de l'article est déjà le seul <h1> de la page
+            h1: ({ children }) => <h2>{children}</h2>,
             img: ({ src, alt }) => (
               <img
                 src={src}

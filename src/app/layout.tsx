@@ -1,6 +1,8 @@
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { ToastProvider } from "@/context/ToastProvider";
+import { diagnostics } from "@/lib/diagnostics";
+import { villes } from "@/lib/villes";
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
@@ -13,7 +15,7 @@ const roboto = Roboto({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://armorik-diagnostics.fr"),
-  title: "Armorik Diagnostics – Diagnostic immobilier Lannion, Louannec & Côtes-d'Armor",
+  title: "Diagnostiqueur immobilier Côtes-d'Armor (22) – Lannion | Armorik Diagnostics",
   description: "Armorik Diagnostics : diagnostiqueur immobilier basé à Louannec, intervenant à Lannion, Perros-Guirec et dans toutes les Côtes-d'Armor (22). Rapide, fiable et certifié.",
   keywords: "diagnostic immobilier Lannion, DPE Louannec, diagnostiqueur immobilier 22700, audit énergétique Côtes-d'Armor, diagnostic immobilier Côtes-d'Armor, DPE Saint-Brieuc, diagnostic immobilier Guingamp, diagnostic amiante Perros-Guirec, diagnostic immobilier vente location",
   openGraph: {
@@ -50,10 +52,15 @@ export default function RootLayout({
               "@id": "https://armorik-diagnostics.fr/#business",
               "name": "Armorik Diagnostics",
               "alternateName": "Armorik Diagnostics Immobilier",
-              "image": "/assets/img/logo1.png",
+              "image": "https://armorik-diagnostics.fr/assets/img/logo1.png",
               "logo": "https://armorik-diagnostics.fr/assets/img/logo1.png",
               "url": "https://armorik-diagnostics.fr",
-              "telephone": "02 96 13 27 79",
+              "telephone": "+33296132779",
+              "email": "contact@armorik-diagnostics.fr",
+              "sameAs": [
+                "https://www.facebook.com/profile.php?id=61588626631757",
+                "https://www.linkedin.com/in/virginie-le-noa-pellaé-58b390194/"
+              ],
               "priceRange": "$$",
               "address": {
                 "@type": "PostalAddress",
@@ -70,17 +77,26 @@ export default function RootLayout({
               "hasOfferCatalog": {
                 "@type": "OfferCatalog",
                 "name": "Services de diagnostics immobiliers",
-                "itemListElement": [
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "DPE (Diagnostic de Performance Énergétique)" } },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diagnostic Amiante" } },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diagnostic Gaz et Électricité" } }
-                ]
+                "itemListElement": diagnostics.map((d) => ({
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": d.nom,
+                    "url": `https://armorik-diagnostics.fr/diagnostics/${d.slug}`
+                  }
+                }))
               },
               "openingHoursSpecification": [
                 {
                   "@type": "OpeningHoursSpecification",
                   "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
                   "opens": "09:00",
+                  "closes": "12:00"
+                },
+                {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                  "opens": "14:00",
                   "closes": "18:00"
                 }
               ],
@@ -124,7 +140,7 @@ export default function RootLayout({
         <ToastProvider>
           <Navbar />
           {children}
-          <Footer />
+          <Footer villes={Object.values(villes).map(({ slug, nom }) => ({ slug, nom }))} />
         </ToastProvider>
       </body>
     </html>

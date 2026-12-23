@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "Mentions légales | Armorik Diagnostics",
+  description: "Mentions légales du site Armorik Diagnostics, cabinet de diagnostic immobilier à Louannec (22).",
+  alternates: { canonical: "https://armorik-diagnostics.fr/mentionLegales" },
+};
 
 export default function MentionLegales() {
   return (

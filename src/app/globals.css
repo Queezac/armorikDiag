@@ -152,15 +152,6 @@ p {
 
 /********** Première Page **********/
 
-.seo-h1 {
-    position: absolute;
-    left: -9999px;
-    top: auto;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-}
-
 .logoAccueil {
     position: absolute;
     top: 14vh;
@@ -289,6 +280,14 @@ p {
 #sectionDiag p {
     font-weight: bold;
     font-size: 20px;
+}
+
+#sectionDiag li a {
+    color: inherit;
+}
+
+#sectionDiag li a:hover {
+    color: #E3074F;
 }
 
 #sectionDiag li {
@@ -518,6 +517,12 @@ body.noscroll {
     background-color: white;
     padding: 1vh 0;
     width: 100%;
+}
+
+.diag-conseil {
+    margin-top: 2vh;
+    text-align: center;
+    font-size: 1rem;
 }
 
 .diag_obligatoire.active {
