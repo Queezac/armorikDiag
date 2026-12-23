@@ -1,6 +1,7 @@
 "use client";
 
 import { useToast } from "@/context/ToastProvider";
+import { getDiagnosticsRequis } from "@/lib/diagnosticsRequis";
 import { FormEvent, useEffect, useState } from "react";
 
 export default function DevisForm() {
@@ -30,43 +31,9 @@ export default function DevisForm() {
     }
 
     if (!showDevisForm) setShowDevisForm(true);
-    const { type_bien, type_transaction, type_energie, annee_construction, plus15ans } = formData;
-    let newActiveDiags: string[] = [];
-
-    if (type_transaction === "Vente") {
-      if (type_bien === "Maison") {
-        if (annee_construction.includes("Avant 1949")) newActiveDiags = ["dpe","electricité","erp","gaz","amiante","plomb"];
-        else if (annee_construction.includes("1949 à 01/07/1997")) newActiveDiags = ["dpe","electricité","erp","gaz","amiante"];
-        else newActiveDiags = ["dpe","electricité","erp","gaz"];
-      } else {
-        if (annee_construction.includes("Avant 1949")) newActiveDiags = ["dpe","electricité","erp","loi carrez","gaz","plomb"];
-        else if (annee_construction.includes("1949 à 01/07/1997")) newActiveDiags = ["dpe","electricité","erp","loi carrez","gaz","amiante"];
-        else newActiveDiags = ["dpe","electricité","erp","loi carrez","gaz"];
-      }
-      setShowLoiCarrez(true);
-      setShowLoiBoutin(false);
-      newActiveDiags.push("termite");
-    } else if (type_transaction === "Location") {
-      newActiveDiags = ["loi boutin","dpe","electricité","erp","gaz"];
-      if (annee_construction.includes("Avant 1949")) newActiveDiags.push("plomb");
-      setShowLoiCarrez(false);
-      setShowLoiBoutin(true);
-    } else {
-      newActiveDiags = [];
-      setShowLoiCarrez(false);
-      setShowLoiBoutin(false);
-    }
-
-    const valueBool = plus15ans === "oui";
-    if (type_energie === "Électricité" && !valueBool) {
-      newActiveDiags = newActiveDiags.filter(d => d !== "electricité" && d !== "electricite"); // Just in case
-    } else if (type_energie.includes("Gaz") && !valueBool) {
-      newActiveDiags = newActiveDiags.filter(d => d !== "gaz");
-    } else if (!type_energie.includes("Gaz") && type_energie !== "Électricité") {
-      newActiveDiags = newActiveDiags.filter(d => d !== "gaz" && d !== "electricité");
-    }
-
-    setActiveDiags(newActiveDiags.map(d => d.toLowerCase()));
+    setActiveDiags(getDiagnosticsRequis(formData));
+    setShowLoiCarrez(formData.type_transaction === "Vente");
+    setShowLoiBoutin(formData.type_transaction === "Location");
   }, [formData]);
 
   const onSubmitDevis = async (e: FormEvent<HTMLFormElement>) => {
@@ -74,7 +41,7 @@ export default function DevisForm() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     const adresse = formData.get("adresse") + ", " + formData.get("code_postal") + " " + formData.get("ville");
-    const requiredDiags = activeDiags.join(", ");
+    const requiredDiags = [...activeDiags, ...(showLoiCarrez ? ["état parasitaire (conseillé)"] : [])].join(", ");
 
     const data = {
       from: formData.get("email"),
@@ -148,7 +115,7 @@ export default function DevisForm() {
             </select>
           </div>
 
-          {(["Électricité","Gaz de ville","Gaz citerne"].includes(formData.type_energie)) && (
+          {formData.type_energie !== "" && (
             <>
               <div id="plus15ansDivLabel">
                 <label>Le logement a-t-il plus de 15 ans ?</label>
@@ -168,7 +135,6 @@ export default function DevisForm() {
               <div className="diag-grid">
                 <p className={`diag_obligatoire ${activeDiags.includes("plomb") ? "active":""}`}>Plomb</p>
                 <p className={`diag_obligatoire ${activeDiags.includes("amiante") ? "active":""}`}>Amiante</p>
-                <p className={`diag_obligatoire ${activeDiags.includes("termite") ? "active":""}`}>Termite</p>
                 <p className={`diag_obligatoire ${activeDiags.includes("dpe") ? "active":""}`}>DPE</p>
                 <p className={`diag_obligatoire gaz ${activeDiags.includes("gaz") ? "active":""}`}>Gaz</p>
                 <p className={`diag_obligatoire elect ${activeDiags.includes("electricité") ? "active":""}`}>Electricité</p>
@@ -176,6 +142,11 @@ export default function DevisForm() {
                 {showLoiBoutin && <p className={`diag_obligatoire loi-boutin ${activeDiags.includes("loi boutin") ? "active":""}`}>Loi Boutin</p>}
                 <p className={`diag_obligatoire ${activeDiags.includes("erp") ? "active":""}`}>ERP</p>
               </div>
+              {showLoiCarrez && (
+                <p className="diag-conseil">
+                  L&apos;état parasitaire (mérule, insectes du bois) est aussi conseillé pour une vente, et souvent demandé par les notaires.
+                </p>
+              )}
             </section>
 
             <section id="coordonnees_devis">

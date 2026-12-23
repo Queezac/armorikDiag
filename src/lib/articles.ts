@@ -39,6 +39,18 @@ export async function getArticleBySlug(slug: string, isDraft = false): Promise<A
   return (results as unknown as Article[])[0] ?? null;
 }
 
+export async function getSitemapArticles(): Promise<Pick<Article, "slug" | "date_created" | "date_updated">[]> {
+  const client = getClient();
+  const results = await client.request(
+    readItems("articles", {
+      filter: { status: { _eq: "published" } },
+      fields: ["slug", "date_created", "date_updated"],
+      limit: -1,
+    })
+  );
+  return results as unknown as Pick<Article, "slug" | "date_created" | "date_updated">[];
+}
+
 export async function getAllSlugs(): Promise<string[]> {
   const client = getClient();
   const results = await client.request(

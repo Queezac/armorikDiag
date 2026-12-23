@@ -184,6 +184,7 @@
 }
 
 .carte img {
+    height: auto;
     max-width: min(1200px, 75%);
     aspect-ratio: 16 / 9;
     object-fit: cover;
@@ -205,4 +206,22 @@
         width: 100%;
         box-sizing: border-box;
     }
+}
+
+.resume {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+}
+
+.resume dt {
+    color: #E3074F;
+    font-weight: bold;
+    margin-bottom: 0.5vh;
+}
+
+.resume dd {
+    margin: 0;
+    line-height: 1.6;
 }

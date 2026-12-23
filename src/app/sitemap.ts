@@ -1,4 +1,5 @@
-import { getAllSlugs } from "@/lib/articles";
+import { getSitemapArticles } from "@/lib/articles";
+import { diagnostics } from "@/lib/diagnostics";
 import { villes } from "@/lib/villes";
 import { MetadataRoute } from "next";
 
@@ -10,40 +11,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     ...Object.values(villes).map((ville) => ({
       url: `${baseUrl}/${ville.slug}`,
-      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+    ...diagnostics.map((diagnostic) => ({
+      url: `${baseUrl}/diagnostics/${diagnostic.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
     {
       url: `${baseUrl}/mentionLegales`,
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.3,
     },
   ];
 
-  let articleSlugs: string[] = [];
+  let articles: Awaited<ReturnType<typeof getSitemapArticles>> = [];
   try {
-    articleSlugs = await getAllSlugs();
+    articles = await getSitemapArticles();
   } catch {
     console.warn("Directus non disponible pour le sitemap, retour des pages statiques uniquement.");
   }
 
-  const articlePages: MetadataRoute.Sitemap = articleSlugs.map((slug) => ({
-    url: `${baseUrl}/blog/${slug}`,
-    lastModified: new Date(),
+  const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
+    url: `${baseUrl}/blog/${article.slug}`,
+    lastModified: article.date_updated ?? article.date_created,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

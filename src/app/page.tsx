@@ -4,20 +4,20 @@ import Diagnostics from "@/components/home/Diagnostics";
 import Faq from "@/components/home/Faq";
 import Services from "@/components/home/Services";
 import ZonesInterventions from "@/components/home/ZonesInterventions";
+import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://armorik-diagnostics.fr" },
+};
 
 export default function Home() {
   return (
     <>
       <main>
-        <h1 className="seo-h1">
-          Diagnostiqueur immobilier à Louannec, Lannion et dans toutes les Côtes-d&apos;Armor
-        </h1>
-
-        <img src="assets/img/logoPremierePage.png" alt="Logo Armorik Diagnostics" className="logoAccueil" />
+        <img src="/assets/img/logoPremierePage.png" alt="Logo Armorik Diagnostics" className="logoAccueil" />
 
         <section className="hero" aria-labelledby="intro-title">
           <Image
@@ -25,8 +25,8 @@ export default function Home() {
             alt="Background Armorik Diagnostics"
             fill
             style={{ objectFit: "cover", objectPosition: "center", zIndex: -1 }}
-            loading="lazy"
-            quality={100}
+            preload
+            sizes="100vw"
           />
           <div className="presentation">
             <div className="carreRose">
@@ -35,7 +35,7 @@ export default function Home() {
             </div>
             <div className="presentation-container">
               <div className="presentation-text">
-                <h2 className="titre"><span className="rose">Diagnostics immobiliers</span> dans toutes les Côtes-d&apos;Armor</h2>
+                <h1 id="intro-title" className="titre"><span className="rose">Diagnostiqueur immobilier</span> dans toutes les Côtes-d&apos;Armor</h1>
                 <p>
                   Que vous vendez ou louez un bien immobilier, certains diagnostics immobiliers <br /> sont obligatoires.
                   Leur nature dépend de l’âge du bâtiment, de ses installations <br /> et du type de transaction.

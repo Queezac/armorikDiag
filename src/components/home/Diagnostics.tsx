@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { MouseEvent as ReactMouseEvent, useState } from "react";
 
 const popupData: Record<string, Record<string, { icon: string; text: string }>> = {
@@ -22,7 +23,7 @@ const popupData: Record<string, Record<string, { icon: string; text: string }>> 
     },
     "Termites": {
       icon: "fa-bug",
-      text: "Le <strong>diagnostic termites</strong> est <strong>obligatoire</strong> lors de la vente d’un bien situé dans une <strong>zone à risque</strong> définie par arrêté préfectoral.<br><br>Dans notre région, le diagnostiqueur réalise un <strong>\"Etat Parasitaire\"</strong> obligatoire pour toutes ventes. Ce rapport doit dater de <strong>moins de six mois</strong> au moment de la signature de l'acte authentique chez le notaire.<br><br>Le diagnostiqueur immobilier n’effectue pas de recherche destructive. Il utilise différentes techniques qui permettent de mettre en évidence la présence d'insectes (<strong>vrillettes, petites vrillettes, capricornes…</strong>) et de champignons (<strong>pourriture molle, pourriture fibreuse, mérule</strong>)."
+      text: "Le <strong>diagnostic termites</strong> est <strong>obligatoire</strong> lors de la vente d’un bien situé dans une <strong>zone à risque</strong> définie par arrêté préfectoral.<br><br>Dans notre région, le diagnostiqueur réalise un <strong>\"État Parasitaire\"</strong>, conseillé pour toute vente et souvent demandé par les notaires. À Lannion, Perros-Guirec, Saint-Brieuc et Saint-Quay-Portrieux, des arrêtés préfectoraux délimitent des zones où l'acheteur doit être informé du <strong>risque de mérule</strong>. Ce rapport doit dater de <strong>moins de six mois</strong> au moment de la signature de l'acte authentique chez le notaire.<br><br>Le diagnostiqueur immobilier n’effectue pas de recherche destructive. Il utilise différentes techniques qui permettent de mettre en évidence la présence d'insectes (<strong>vrillettes, petites vrillettes, capricornes…</strong>) et de champignons (<strong>pourriture molle, pourriture fibreuse, mérule</strong>)."
     }
   },
 
@@ -40,7 +41,7 @@ const popupData: Record<string, Record<string, { icon: string; text: string }>> 
   "Surfaces et Environnement": {
     "Loi Carrez": {
       icon: "fa-scroll",
-      text: "La Loi Carrez est une réglementation française qui impose la mention de la <strong>superficie privative</strong> d'un bien immobilier lors de sa vente, spécifiquement pour les lots en copropriété.<br><br>Elle s'applique aux appartements, maisons en copropriété, caves, greniers, remises et autres espaces privatifs.<br><br>La superficie est mesurée à l'intérieur des murs, en excluant les <strong>cloisons</strong>, <strong>embrasures</strong> de portes et fenêtres, <strong>escaliers</strong> et autres éléments non habitables.<br><br>Cette mesure vise à <strong>protéger l'acheteur</strong> en lui fournissant une information précise sur la surface réelle du bien acquis."
+      text: "La Loi Carrez est une réglementation française qui impose la mention de la <strong>superficie privative</strong> d'un bien immobilier lors de sa vente, spécifiquement pour les lots en copropriété.<br><br>Elle s'applique aux appartements et aux maisons en copropriété. Les <strong>caves</strong>, <strong>garages</strong> et <strong>places de stationnement</strong> ne sont pas pris en compte, ni les surfaces de moins de <strong>1,80 m</strong> de hauteur.<br><br>La superficie est mesurée à l'intérieur des murs, en excluant les <strong>cloisons</strong>, <strong>embrasures</strong> de portes et fenêtres, <strong>escaliers</strong> et autres éléments non habitables.<br><br>Cette mesure vise à <strong>protéger l'acheteur</strong> en lui fournissant une information précise sur la surface réelle du bien acquis."
     },
     "Loi Boutin": {
       icon: "fa-scroll",
@@ -82,28 +83,28 @@ export default function Diagnostics() {
           <div className="diag">
             <p className="rose">Diagnostics techniques</p>
             <ul>
-              <li>Électricité</li>
-              <li>Gaz</li>
-              <li>Plomb</li>
-              <li>Amiante</li>
-              <li>Termites</li>
+              <li><Link href="/diagnostics/electricite-gaz">Électricité</Link></li>
+              <li><Link href="/diagnostics/electricite-gaz">Gaz</Link></li>
+              <li><Link href="/diagnostics/plomb-crep">Plomb</Link></li>
+              <li><Link href="/diagnostics/amiante">Amiante</Link></li>
+              <li><Link href="/diagnostics/merule-etat-parasitaire">Termites</Link></li>
             </ul>
             <a href="#" className="savoirPlus" onClick={(e) => openPopup("Diagnostics techniques", e)}>en savoir plus</a>
           </div>
           <div className="diag">
             <p className="rose">Diagnostics énergétiques</p>
             <ul>
-              <li>DPE</li>
-              <li>Audit énergétique</li>
+              <li><Link href="/diagnostics/dpe">DPE</Link></li>
+              <li><Link href="/diagnostics/audit-energetique">Audit énergétique</Link></li>
             </ul>
             <a href="#" className="savoirPlus" onClick={(e) => openPopup("Diagnostics énergétiques", e)}>en savoir plus</a>
           </div>
           <div className="diag">
             <p className="rose">Surfaces et Environnement</p>
             <ul>
-              <li>Loi Carrez</li>
-              <li>Loi Boutin</li>
-              <li>ERP</li>
+              <li><Link href="/diagnostics/loi-carrez-boutin">Loi Carrez</Link></li>
+              <li><Link href="/diagnostics/loi-carrez-boutin">Loi Boutin</Link></li>
+              <li><Link href="/diagnostics/etat-des-risques-erp">ERP</Link></li>
             </ul>
             <a href="#" className="savoirPlus" onClick={(e) => openPopup("Surfaces et Environnement", e)}>en savoir plus</a>
           </div>

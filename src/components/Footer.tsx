@@ -3,7 +3,7 @@ import { useToast } from "@/context/ToastProvider";
 import Link from "next/link";
 import { FormEvent } from "react";
 
-export default function Footer() {
+export default function Footer({ villes }: { villes: { slug: string; nom: string }[] }) {
   const { showToast } = useToast();
 
   const onSubmitContact = async (e: FormEvent<HTMLFormElement>) => {
@@ -46,7 +46,7 @@ export default function Footer() {
           <article className="coord">
             <span className="imgCoord rose"><i className="fas fa-phone"></i></span>
             <h3 className="title-footer">Téléphone</h3>
-            <p className="coord-footer" style={{ fontSize: '20px' }}>02 96 13 27 79</p>
+            <p className="coord-footer" style={{ fontSize: '20px' }}><a href="tel:0296132779">02 96 13 27 79</a></p>
           </article>
           <span className="separateurs"></span>
           <article className="coord">
@@ -112,9 +112,12 @@ export default function Footer() {
 
       <p className="texte-final">
         Diagnostics immobiliers certifiés : DPE, Amiante, Plomb, Électricité, Gaz, Termites, ERP, Loi Carrez — interventions dans TOUTES LES CÔTES-D&apos;ARMOR :{" "}
-        <Link href="/diagnostic-immobilier-lannion">Lannion</Link>,{" "}
-        <Link href="/diagnostic-immobilier-perros-guirec">Perros-Guirec</Link>,{" "}
-        <Link href="/diagnostic-immobilier-tregastel">Trégastel</Link>, Louannec, Saint-Brieuc, Guingamp, Paimpol, Dinan et l&apos;ensemble du département.
+        {villes.map((ville) => (
+          <span key={ville.slug}>
+            <Link href={`/${ville.slug}`}>{ville.nom}</Link>,{" "}
+          </span>
+        ))}
+        Louannec et l&apos;ensemble du département.
       </p>
 
     </footer >

@@ -12,7 +12,7 @@ export default function ZonesInterventions() {
                   <div className="zones-liens">
                     {
                         Object.entries(villes).map(([key, value]) => (
-                            <Link key={key} href={value.slug} className="zone-btn">{value.btnName}</Link>
+                            <Link key={key} href={`/${value.slug}`} className="zone-btn">{value.btnName}</Link>
                         ))
                     }
                     </div>
